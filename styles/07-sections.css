@@ -1,0 +1,174 @@
+/* =========================================================================
+   SECTION TWO  -  THE STATEMENT
+   The page's first breath of paper after the video.
+   ========================================================================= */
+
+.intro {
+  position: relative;
+  /* No rule here on purpose: the reel's bottom edge dissolves into this same
+     paper, and a hairline would draw the seam the mask exists to hide. */
+  padding-block: clamp(6rem, 15vh, 11rem);
+}
+.intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: end;
+}
+/* The section heading is an <h2> — the page's only <h1> is the logotype in
+   the reel. A `.intro h1` rule here would silently match nothing. */
+.intro .display { max-width: 15ch; }
+.intro__aside { padding-bottom: 0.4rem; }
+.intro__aside .lede { margin-bottom: 2.25rem; }
+.intro__divider { margin-top: clamp(4rem, 10vh, 7rem); }
+
+/* =========================================================================
+   SECTION FOUR  -  THE STORY
+   Sticky visual left, narrative beats right, closing block at the tail.
+   ========================================================================= */
+
+.story {
+  position: relative;
+  padding-block: clamp(4rem, 9vh, 7rem) 0;
+}
+
+.story__head { margin-bottom: clamp(4rem, 9vh, 7rem); }
+.story__head h2 { max-width: 17ch; margin-bottom: 1.5rem; }
+
+.story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+/* Sticky visual column */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+}
+.stage__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 74vh;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--paper-2);
+  isolation: isolate;
+}
+.stage__frame .plate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.9s var(--ease), transform 1.7s var(--ease);
+}
+.stage__frame .plate.is-live { opacity: 1; transform: scale(1); }
+.plate.is-missing { opacity: 1; }
+/* A plate at opacity 0 is still there and would still swallow a click meant for
+   the film underneath it, so the dead ones are taken out of the hit test. */
+.stage__frame .plate:not(.is-live) { pointer-events: none; }
+.stage__frame .plate img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: var(--img-filter);
+}
+.stage__frame::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, var(--img-veil), var(--img-tint));
+}
+
+/* Narrative column */
+.beats {
+  position: relative;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+  border-left: 1px solid var(--rule);
+}
+.beats__progress {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--sage);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.7s var(--ease);
+}
+
+.beat {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.28;
+  transition: opacity 0.6s var(--ease);
+}
+.beat.is-live { opacity: 1; }
+.beat h3 {
+  font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.008em;
+  font-weight: 300;
+  margin-bottom: 1.1rem;
+}
+.beat p {
+  color: var(--ink-soft);
+  font-weight: 300;
+  max-width: 38ch;
+  font-size: clamp(1.03rem, 1.25vw, 1.1875rem);
+}
+.beat__figure { display: none; }
+
+/* Closing block, still inside the story section */
+.closing {
+  margin-top: clamp(6rem, 12vh, 9rem);
+  padding-block: clamp(5rem, 11vh, 8rem);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: end;
+}
+.closing h2 { max-width: 16ch; }
+.closing .accent { color: var(--sage); font-style: italic; }
+.closing__aside { padding-bottom: 0.5rem; }
+.closing__aside p { margin-bottom: 2.25rem; }
+
+/* --- Footer (chrome, not a section) -------------------------------------- */
+
+.footer {
+  border-top: 1px solid var(--rule);
+  background: var(--paper-2);
+  padding-block: clamp(3.5rem, 8vh, 5.5rem);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+.footer__mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.75rem;
+  color: var(--ink);
+}
+.footer__mark .lockup { font-size: 2.9rem; }
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.footer__meta a { text-transform: none; letter-spacing: 0.04em; font-size: 0.8125rem; }
+.footer a { transition: color 0.3s var(--ease); }
+.footer a:hover { color: var(--sage); }

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Issentia Events</title>
+<meta name="description" content="Issentia Events. A wedding and events studio. One afternoon, and the year of decisions that gets you there." />
+<meta property="og:title" content="Issentia Events" />
+<meta property="og:description" content="A wedding and events studio. Twelve a year." />
+<meta property="og:image" content="assets/hero-poster.jpg" />
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14160F" media="(prefers-color-scheme: dark)" />
+
+<!-- First paint is the hero poster, and the film that replaces it is fetched
+     by script, so the browser cannot discover this on its own in time. -->
+<link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Two font requests on purpose.
+     Cormorant Garamond (display) and Jost (UI) are needed in full.
+     Great Vibes is the logotype face and sets exactly one word — "Issentia" —
+     in the header, the hero and the footer. &text= asks Google for a subset
+     containing only those seven glyphs (Iaeinst), which is a few KB instead of
+     the whole face.
+     !! If the logotype wording ever changes, update &text= to match or the new
+     letters will silently fall back to the cursive stack. !!
+     Production note: self-host both with @font-face + font-display:swap. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Issentia&display=swap" />
+
+<!-- Stylesheets load in parallel but APPLY IN THIS ORDER. The cascade depends
+     on it: tokens define what everything else references, and motion and
+     responsive override rules set earlier. Do not reorder. See ARCHITECTURE.md -->
+<link rel="stylesheet" href="styles/01-tokens.css" />
+<link rel="stylesheet" href="styles/02-base.css" />
+<link rel="stylesheet" href="styles/03-mark.css" />
+<link rel="stylesheet" href="styles/04-controls.css" />
+<link rel="stylesheet" href="styles/05-media.css" />
+<link rel="stylesheet" href="styles/06-films.css" />
+<link rel="stylesheet" href="styles/07-sections.css" />
+<link rel="stylesheet" href="styles/08-motion.css" />
+<link rel="stylesheet" href="styles/09-responsive.css" />
+
+</head>
+<body>
+
+<a class="skip" href="#intro">Skip to the studio</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- The olive sprig from the mark, defined once and referenced everywhere. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="lf" d="M0 0 C 3.2 -6.4 11.4 -10.4 20 -9.6 C 18.2 -2.4 9 2 0 0 Z" />
+    <symbol id="sprig" viewBox="0 0 130 80">
+      <path d="M4 72 C 42 66 80 42 126 10"
+            fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" opacity="0.9" />
+      <g fill="currentColor">
+        <use href="#lf" transform="translate(15.4,69.7) rotate(-30.4)" />
+        <use href="#lf" transform="translate(34.9,63.4) rotate(-37.6) scale(1.05)" />
+        <use href="#lf" transform="translate(54.8,54.5) rotate(-43.1) scale(1.05)" />
+        <use href="#lf" transform="translate(75.4,43.2) rotate(-47.0) scale(0.98)" />
+        <use href="#lf" transform="translate(95.4,30.7) rotate(-49.4) scale(0.86)" />
+        <use href="#lf" transform="translate(113.8,18.4) rotate(-50.7) scale(0.72)" />
+        <use href="#lf" transform="translate(25.1,66.9) rotate(-3.5) scale(0.94,-0.94)" />
+        <use href="#lf" transform="translate(44.8,59.3) rotate(-9.8) scale(1,-1)" />
+        <use href="#lf" transform="translate(65.0,49.1) rotate(-14.5) scale(0.96,-0.96)" />
+        <use href="#lf" transform="translate(85.3,37.2) rotate(-17.6) scale(0.86,-0.86)" />
+        <use href="#lf" transform="translate(105.2,24.3) rotate(-19.5) scale(0.74,-0.74)" />
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="lockup lockup--mark" href="#top" aria-label="Issentia Events, back to top">
+      <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
+      <span class="lockup__sub" aria-hidden="true">Events</span>
+    </a>
+    <a class="btn btn--quiet" href="#closing">Enquire <span class="arw" aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ==================== SECTION ONE: the reel ====================
+       The film is SCRUBBED BY SCROLL, not played. It never autoplays and never
+       loops: every frame is a pure function of how far you are through the
+       pinned region, so it runs forward as you scroll down, backward as you
+       scroll up, and holds wherever you stop.
+
+       Two things follow from that, and both are load-bearing:
+
+       1. assets/hero.mp4 is encoded ALL-INTRA (-g 1, every frame a keyframe).
+          A normal encode only keyframes every second or two, so each seek makes
+          the browser decode from the last keyframe forward and the scrub visibly
+          stutters. Re-encode with a long GOP and this section breaks.
+       2. It is the plain 95-frame source, NOT the boomerang the looping version
+          used. Scrolling back up already plays it in reverse, so a pre-reversed
+          tail would just be dead weight.
+
+         assets/hero.mp4          H.264 all-intra, 3.0 MB, 95 frames, 3.96s
+         assets/hero-poster.jpg   first frame; shown while buffering and to
+                                  reduced-motion visitors.
+       There is deliberately no WebM: VP9 all-intra came out at 8.6 MB, ~3x the
+       H.264, and one source keeps seek behaviour identical across browsers.
+       To rebuild after replacing the source, see REBUILD-VIDEO.md.
+       The scrub length is derived from the number of .reel__step elements below.
+  =================================================================== -->
+  <section class="reel" id="reel" aria-label="Issentia Events">
+    <div class="reel__sticky" id="reelStage">
+
+      <!-- No autoplay, no loop: scroll position is the only thing that moves
+           this. preload starts at "none" and the script raises it to "auto" —
+           the scrub needs the whole file buffered or seeking stalls mid-drag,
+           but without JS there is no scrub at all, so a reduced-motion visitor
+           (or anyone with JS off) should never pay 3 MB for a still frame. The
+           poster is the fallback in both cases. -->
+      <video class="reel__video" id="reelVideo"
+             muted playsinline
+             preload="none"
+             poster="assets/hero-poster.webp"
+             aria-hidden="true" tabindex="-1">
+        <!-- Phones take a 720p cut of the same all-intra encode: 1.4 MB instead
+             of 2.9 MB, and invisible under the paper veil at that size. `media`
+             is evaluated when the script calls load(), so a phone never fetches
+             the 1080p file at all. The desktop source must stay LAST — the
+             first matching source wins. -->
+        <source src="assets/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+
+      <div class="reel__scrim" aria-hidden="true"></div>
+
+      <div class="reel__stack">
+
+        <div class="cap is-live" data-cap="0">
+          <h1 class="lockup">
+            <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
+            <span class="lockup__sub" aria-hidden="true">Events</span>
+            <span class="sr-only">Issentia Events</span>
+          </h1>
+          <p class="cap__sub">Weddings &amp; celebrations</p>
+        </div>
+
+        <div class="cap" data-cap="1">
+          <p class="cap__line">The day is <em>yours</em>.<br />The year is <em>ours</em>.</p>
+        </div>
+
+        <div class="cap" data-cap="2">
+          <p class="cap__line">Yours, <em>exactly</em>.</p>
+          <p class="cap__note">Tell us the date. We answer everyone who writes, within a week.</p>
+          <div class="cap__cta">
+            <a class="btn btn--lg" href="#closing">Start the conversation <span class="arw" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="reel__cue" aria-hidden="true">Scroll</p>
+      <p class="reel__fallback">Film not loaded</p>
+    </div>
+
+    <!-- Scroll track. One step per caption. -->
+    <div class="reel__steps" aria-hidden="true">
+      <div class="reel__step" data-step="0"></div>
+      <div class="reel__step" data-step="1"></div>
+      <div class="reel__step" data-step="2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION TWO: the statement ==================== -->
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro__grid">
+        <div>
+          <p class="eyebrow">The studio</p>
+          <h2 class="display" id="intro-title">A studio for couples who want the day to feel like <em>theirs</em>.</h2>
+        </div>
+        <div class="intro__aside">
+          <p class="lede">Down to the last hour of it. We plan a small number of weddings and events each year, in full &mdash; from the first conversation to the archive we hand you afterwards.</p>
+          <a class="link" href="#story">See how the year goes</a>
+        </div>
+      </div>
+
+      <div class="sprig-rule intro__divider" aria-hidden="true">
+        <svg viewBox="0 0 130 80"><use href="#sprig" /></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION THREE: the setting ====================
+       The second scrubbed film. Same rules as the reel — all-intra encode,
+       never played, frame driven by scroll position. Its preload is deferred
+       until the reader is within about a screen and a half, so the page does
+       not pull 5 MB of film up front.
+  ===================================================================== -->
+  <section class="film" id="entrance" aria-labelledby="entrance-title">
+    <div class="film__sticky" id="entranceStage">
+
+      <video class="film__video" id="entranceVideo"
+             muted playsinline
+             preload="none"
+             poster="assets/entrance-poster.webp"
+             aria-hidden="true" tabindex="-1">
+        <source src="assets/entrance.mp4" type="video/mp4" />
+      </video>
+
+      <div class="film__inner">
+        <p class="eyebrow eyebrow--center">The setting</p>
+        <h2 class="display film__line" id="entrance-title">It arrives looking <em>effortless</em>.</h2>
+      </div>
+
+      <p class="reel__fallback film__fallback">Film not loaded</p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION FOUR: the story ==================== -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+
+      <div class="story__head">
+        <p class="eyebrow">How the year goes</p>
+        <h2 class="display" id="story-title">A wedding is one afternoon and a year of decisions.</h2>
+        <p class="lede">Here is how that year goes when we run it.</p>
+      </div>
+
+      <div class="story__grid">
+
+        <!-- Three of the five slots are films rather than photographs. They are
+             played, never scrubbed, and only the live one is ever loaded or
+             running. The stage is no longer aria-hidden because it now carries
+             real controls; the films themselves stay hidden from the reader,
+             which is where the beats already say everything. -->
+        <div class="stage">
+          <div class="stage__frame" id="stage">
+            <!-- The two photograph slots are studio stills: assets/people1.webp and
+                 people2.webp, 704x1184 WebP encoded from the PNGs in media-src/.
+                 They are cover-cropped into the 4:5 frame, so keep replacements
+                 portrait and taller than 4:5 or the crop starts eating heads. -->
+            <div class="plate plate--clip is-live" data-plate="0">
+              <div class="clip" data-clip="0">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/thotti-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/thotti.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the first conversation film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the first conversation film">Sound off</button>
+                </div>
+              </div>
+            </div>
+            <div class="plate" data-plate="1"><img src="assets/people1.webp" alt="" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <div class="plate plate--clip" data-plate="2">
+              <div class="clip" data-clip="2">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/rave-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/rave.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the year in between film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the year in between film">Sound off</button>
+                </div>
+              </div>
+            </div>
+            <div class="plate" data-plate="3"><img src="assets/people2.webp" alt="" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <div class="plate plate--clip" data-plate="4">
+              <div class="clip" data-clip="4">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/reception-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/reception.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the what you keep film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the what you keep film">Sound off</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="beats" id="beats">
+          <span class="beats__progress" id="progress" aria-hidden="true"></span>
+
+          <article class="beat is-live" data-beat="0">
+            <div class="frame beat__figure beat__figure--clip">
+              <div class="clip" data-clip="0">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/thotti-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/thotti.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the first conversation film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the first conversation film">Sound off</button>
+                </div>
+              </div>
+            </div>
+            <p class="num">01</p>
+            <h3>The first conversation</h3>
+            <p>An hour, no slides. You describe the day you keep picturing, and we tell you plainly what it will cost to build it.</p>
+          </article>
+
+          <article class="beat" data-beat="1">
+            <div class="frame beat__figure"><img src="assets/people1.webp" alt="The Issentia team dressing a floral mandap and a candlelit table before guests arrive" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <p class="num">02</p>
+            <h3>Finding the room</h3>
+            <p>We walk sites before you do. By the time you see three, we know which one survives rain and which one photographs at dusk.</p>
+          </article>
+
+          <article class="beat" data-beat="2">
+            <div class="frame beat__figure beat__figure--clip">
+              <div class="clip" data-clip="2">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/rave-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/rave.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the year in between film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the year in between film">Sound off</button>
+                </div>
+              </div>
+            </div>
+            <p class="num">03</p>
+            <h3>The year in between</h3>
+            <p>Contracts, tastings, a floor plan that changes six times. This is the part nobody photographs, and it is most of the work.</p>
+          </article>
+
+          <article class="beat" data-beat="3">
+            <div class="frame beat__figure"><img src="assets/people2.webp" alt="Two of the team wiring a garland along the head table on the morning of the day" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <p class="num">04</p>
+            <h3>The day</h3>
+            <p>Two of us are on site from six in the morning. After that, nobody brings you a single logistics question.</p>
+          </article>
+
+          <article class="beat" data-beat="4">
+            <div class="frame beat__figure beat__figure--clip">
+              <div class="clip" data-clip="4">
+                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
+                     "none" until this beat is the live one — see scripts/story-clips.js. -->
+                <video class="clip__video" preload="none" loop muted playsinline
+                       poster="assets/reception-poster.webp" aria-hidden="true" tabindex="-1">
+                  <source src="assets/reception.mp4" type="video/mp4" />
+                </video>
+                <div class="clip__bar">
+                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the what you keep film">Pause</button>
+                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the what you keep film">Sound off</button>
+                </div>
+              </div>
+            </div>
+            <p class="num">05</p>
+            <h3>What you keep</h3>
+            <p>You get the archive: every vendor contact, the final floor plan, all of it. You will want the florist's name again eventually.</p>
+          </article>
+        </div>
+
+      </div>
+
+      <div class="closing" id="closing">
+        <h2 class="display">We take <span class="accent">twelve</span> weddings a year.</h2>
+        <div class="closing__aside">
+          <p class="lede">If your date is still open, tell us about it. We answer everyone who writes, within a week.</p>
+          <a class="btn btn--lg" href="mailto:hello@issentia.studio">Start the conversation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__mark">
+      <span class="lockup">
+        <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
+        <span class="lockup__sub" aria-hidden="true">Events</span>
+        <span class="sr-only">Issentia Events</span>
+      </span>
+    </div>
+    <div class="footer__meta">
+      <a href="mailto:hello@issentia.studio">hello@issentia.studio</a>
+      <span>&copy; 2026 Issentia Events</span>
+    </div>
+  </div>
+</footer>
+
+<!-- The pointer over a film. Follows the real cursor, which is hidden while
+     it is up, and reads Play or Pause depending on what a click would do.
+     Inert until scripts/story-clips.js picks it up, and never shown to a
+     coarse pointer. -->
+<div class="clip-cursor" id="clipCursor" aria-hidden="true"><span class="clip-cursor__label">Play</span></div>
+
+<script type="module" src="scripts/main.js"></script>
+
+</body>
+</html>
