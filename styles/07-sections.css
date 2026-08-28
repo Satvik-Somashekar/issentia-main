@@ -259,6 +259,16 @@
 .closing .accent { color: var(--sage); font-style: italic; }
 .closing__aside { padding-bottom: 0.5rem; }
 .closing__aside p { margin-bottom: 2.25rem; }
+/* The Instagram line under the CTA. Its own margin-bottom is zeroed so the
+   .closing__aside p rule above does not open a gap below the block. */
+.closing__social {
+  margin-top: 1.75rem;
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.closing__social .link { margin-left: 0.35em; }
 
 /* --- Footer (chrome, not a section) -------------------------------------- */
 
@@ -290,5 +300,13 @@
   text-transform: uppercase;
 }
 .footer__meta a { text-transform: none; letter-spacing: 0.04em; font-size: 0.8125rem; }
+/* Email and Instagram are one group on the left, so space-between still
+   pushes the copyright to the far edge. */
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+}
 .footer a { transition: color 0.3s var(--ease); }
 .footer a:hover { color: var(--sage); }
