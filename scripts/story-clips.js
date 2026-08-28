@@ -57,13 +57,26 @@ export function initStoryClips({ reduce }) {
          0 live the moment the page boots, and acting on that alone pulled a 3 MB
          film down before the reader had scrolled a pixel. See the observer at
          the foot of this file. */
-      near:   false
+      near:   false,
+      /* Whether this clip is actually on screen right now. Separate from `near`
+         on purpose: `near` reaches a whole viewport in each direction because it
+         governs *downloading*, and audio must not reach nearly that far. See
+         `onScreen` at the foot of this file. */
+      onScreen: false
     };
   });
 
   /* `display: none` has no offset parent. That single check is what keeps the
      desktop pair and the mobile pair from both loading their film. */
   function laidOut(c) { return c.video.offsetParent !== null; }
+
+  /* The single answer to "may this film be running?" — every start, stop and
+     unmute goes through it, so no two paths can disagree. Being the live beat
+     is not enough: the story hands out a live beat and then never takes it back,
+     so once the reader scrolls clear of the story the last beat stays live for
+     the rest of the page. Without `onScreen` its film kept playing, audibly,
+     from the top of the document to the bottom. */
+  function playable(c) { return c.index === live && c.onScreen && laidOut(c); }
 
   function load(c) {
     if (c.loaded || !laidOut(c)) return;
@@ -75,7 +88,7 @@ export function initStoryClips({ reduce }) {
   function start(c) {
     load(c);
     if (!c.loaded) return;
-    c.video.muted = !(soundOn && c.index === live);
+    c.video.muted = !(soundOn && playable(c));
     const p = c.video.play();
     if (p && p.catch) {
       p.catch(function () {
@@ -100,7 +113,7 @@ export function initStoryClips({ reduce }) {
   function setLive(i) {
     live = i;
     clips.forEach(function (c) {
-      if (c.index === i && laidOut(c)) {
+      if (playable(c)) {
         if (!reduce && !c.held && c.near) start(c);
       } else {
         stop(c);
@@ -120,11 +133,11 @@ export function initStoryClips({ reduce }) {
       /* Only the copy that is actually on screen is ever unmuted. The pair
          share an index, and unmuting both would arm two identical soundtracks
          to play over each other the moment the layout flipped. */
-      c.video.muted = !(soundOn && c.index === live && laidOut(c));
+      c.video.muted = !(soundOn && playable(c));
     });
     /* Asking for sound on a film you had paused means you want to hear it. */
     if (on) {
-      const current = clips.filter(function (c) { return c.index === live && laidOut(c); })[0];
+      const current = clips.filter(playable)[0];
       if (current && current.video.paused) { current.held = false; start(current); }
     }
     paint();
@@ -200,17 +213,54 @@ export function initStoryClips({ reduce }) {
      `display: none` never reports as intersecting at all. */
   let observerSpoke = false;
 
+  function clipFor(target) {
+    return clips.filter(function (x) { return x.root === target; })[0];
+  }
+
   const proximity = new IntersectionObserver(function (entries) {
     observerSpoke = true;
     entries.forEach(function (entry) {
-      const c = clips.filter(function (x) { return x.root === entry.target; })[0];
+      const c = clipFor(entry.target);
       if (!c) return;
       c.near = entry.isIntersecting;
       /* Arriving late to the beat that is already live: start it now. */
-      if (c.near && c.index === live && laidOut(c) && !reduce && !c.held) start(c);
+      if (c.near && playable(c) && !reduce && !c.held) start(c);
     });
   }, { rootMargin: "100% 0px 100% 0px", threshold: 0 });
   clips.forEach(function (c) { proximity.observe(c.root); });
+
+  /* Whether a film may run *at all*, as opposed to whether it is worth
+     downloading. This is the observer that stops a soundtrack following the
+     reader around the page.
+     `live` is a one-way handoff: the story sets it from the beat crossing the
+     middle band, and when no beat is in that band — the whole section is above
+     you, or still below — it simply leaves the last one set. So "is the live
+     beat" alone never becomes false again, and the film that was playing when
+     you left the story went on playing, with its sound, at the top of the page.
+     The margin is slightly negative rather than 0 so a one-pixel sliver of a
+     film sliding off the edge cannot keep its audio alive; it is expressed in
+     percent of the viewport so it holds whatever size the clip itself is. */
+  const onScreen = new IntersectionObserver(function (entries) {
+    observerSpoke = true;
+    entries.forEach(function (entry) {
+      const c = clipFor(entry.target);
+      if (!c) return;
+      const was = c.onScreen;
+      c.onScreen = entry.isIntersecting;
+      if (was === c.onScreen) return;
+      if (c.onScreen) {
+        if (playable(c) && !reduce && !c.held && c.near) start(c);
+      } else {
+        /* Leaving the screen is not the reader pausing the film, so `held` is
+           left alone here — it is `setLive` that clears it, when the beat is
+           genuinely done rather than merely out of sight. */
+        stop(c);
+        c.video.muted = true;
+      }
+      paint();
+    });
+  }, { rootMargin: "-10% 0px -10% 0px", threshold: 0 });
+  clips.forEach(function (c) { onScreen.observe(c.root); });
 
   /* Fail open. An observer that never reports would otherwise leave every film
      permanently unstarted — the exact failure that already cost this project
@@ -220,7 +270,7 @@ export function initStoryClips({ reduce }) {
      simply trusting the live beat. */
   setTimeout(function () {
     if (observerSpoke) return;
-    clips.forEach(function (c) { c.near = true; });
+    clips.forEach(function (c) { c.near = true; c.onScreen = true; });
     if (live >= 0) setLive(live);
   }, 6000);
 

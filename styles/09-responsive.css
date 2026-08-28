@@ -51,6 +51,29 @@
   }
   .beat__figure--clip { position: relative; }
 
+  /* The founders collapse for the same reason the story does: below this the
+     copy column is too narrow to carry four paragraphs, and a portrait pinned
+     above its own text is not a sticky read — it is a gap you scroll past. So
+     the sticky comes off, the flip stops mattering, and each portrait becomes
+     a plate at the top of its own bio.
+
+     The picture is capped rather than left to fill the column: a 4:5 frame at
+     the full 44rem measure is over 800px tall on a tablet, which pushes the
+     name it belongs to off the screen entirely. */
+  .founders__head h2 { max-width: 20ch; }
+  .founder { display: block; max-width: 40rem; }
+  /* Held to the same small band the desktop column uses — it must not grow
+     just because the layout stacked. Left to fill a 40rem block this would be
+     a 640x800 portrait sitting above its own caption. */
+  .founder__portrait {
+    position: static;
+    max-width: 13rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.25rem);
+  }
+  /* Capped with the founders it divides — left full-width it centres on the
+     wrap instead of on the copy column, and the sprig sits visibly off-axis. */
+  .founders__divider { max-width: 40rem; }
+
   /* Single column here too. In two columns the CTA — 22 tracked capitals that
      must not wrap — was wider than the 0.72fr aside it sat in, so it ran past
      the right edge and was cut off by the body's overflow. */
@@ -101,11 +124,17 @@
 
   .intro { padding-block: 4rem; }
 
-  /* Same problem the reel has on a phone, same answer: a 16:9 frame
-     cover-cropped into a tall viewport keeps barely a quarter of its width.
-     The film becomes a centred landscape band, overscanned sideways so it
-     still bleeds past both edges. Its top and bottom edges are hard and that
-     is intentional — there is no gradient on this film anywhere. */
+  /* Same problem the reel has on a phone, same answer. This film is 3:2 rather
+     than the reel's 16:9 — squarer, so cover-cropping it into a tall viewport
+     keeps even less of its width than the reel loses. The film becomes a
+     centred landscape band, overscanned sideways so it still bleeds past both
+     edges. Its top and bottom edges are hard and that is intentional — there
+     is no gradient on this film anywhere.
+
+     These two numbers are what size the phone's cut of the film: 150% of a
+     ~390px viewport is ~590 CSS px, which is why assets/entrance-mobile.mp4 is
+     1080x720 and not the 1620x1080 the desktop source is. Widen the band here
+     and that encode should be revisited — see REBUILD-VIDEO.md. */
   .film { height: 260dvh; }
   .film__line { max-width: 16ch; }
   .film__video {
@@ -118,10 +147,16 @@
   }
   .story__head { margin-bottom: 3rem; }
 
+  .founders { padding-block: 4rem; }
+  .founders__head { margin-bottom: 3rem; }
+  .founders__divider { margin-block: 3.5rem; }
+  /* Smaller again on a phone, and deliberately not full-bleed: at 11rem it
+     reads as a portrait set beside the name rather than a hero image the bio
+     hangs off. */
+  .founder__portrait { max-width: 11rem; }
+
   .clip__bar { right: 0.6rem; bottom: 0.6rem; }
   .clip__btn { padding: 0.5rem 0.7rem; letter-spacing: 0.14em; }
-
-  .closing { margin-top: 2rem; }
 
   /* 22 tracked capitals at desktop size need ~300px, which does not fit inside
      a 320px screen's gutters. Same words, tighter setting. */
@@ -143,7 +178,7 @@
 @media (pointer: coarse) {
   .clip__btn { min-height: 44px; padding-inline: 1rem; }
   .header .btn--quiet { padding-block: 0.95rem; }
-  .link { padding-top: 1.1rem; }
+  .link { padding-top: 1.35rem; }
   .footer__meta a { padding-block: 0.75rem; }
   .lockup--mark { padding-block: 0.35rem; }
 }

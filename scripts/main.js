@@ -23,11 +23,16 @@ const reel = document.getElementById("reel");
 
 initReelCaptions({ reel, reduce });
 
-/* The opening film. Loads immediately — it is the first thing on screen. */
+/* The opening film. Loads immediately — it is the first thing on screen.
+   `fps` is the encoded rate of the file, not a preference: it sets how close
+   the scrub has to get before it stops easing and lands on the frame. Both
+   values are fixed in REBUILD-VIDEO.md's ffmpeg recipes — change an encode's
+   `fps=` filter and this must move with it. */
 scrubFilm({
   section: reel,
   video:   document.getElementById("reelVideo"),
   stage:   document.getElementById("reelStage"),
+  fps:     24,
   reduce
 });
 
@@ -38,6 +43,7 @@ scrubFilm({
   section: document.getElementById("entrance"),
   video:   document.getElementById("entranceVideo"),
   stage:   document.getElementById("entranceStage"),
+  fps:     10,
   reduce,
   defer: true
 });

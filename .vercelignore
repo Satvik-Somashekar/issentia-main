@@ -1,0 +1,30 @@
+# What Vercel must NOT publish.
+#
+# The site is served from the repo root with no build step, so anything
+# committed here is public at https://<deployment>/<path> unless it is listed
+# below. Two different kinds of thing are excluded.
+
+# 1. Build inputs, not site content.
+#    media-src/ holds the camera originals — roughly 166 MB, including one
+#    80 MB upscale. ARCHITECTURE.md already calls this directory "NOT
+#    deployed"; this is what enforces it. The films the page actually loads
+#    are the encoded cuts in assets/, which total about 25 MB.
+#    Better still, keep these out of git entirely — see REBUILD-VIDEO.md for
+#    how each asset is rebuilt from them.
+media-src/
+
+# 2. Internal notes and local tooling. Harmless in size, but they would be
+#    readable by anyone who guessed the filename, and they describe how the
+#    site is put together rather than being part of it.
+ARCHITECTURE.md
+REBUILD-VIDEO.md
+scripts/dev-server.py
+.claude/
+*.backup.html
+
+# 3. Unreferenced originals sitting in assets/.
+#    manasvi.jpg is the 2544x3392 camera file; the page loads manasvi.webp,
+#    encoded from it at 1100px and 140 KB. Shipping the original would be a
+#    megabyte nothing requests. Delete this line once the file is moved to
+#    media-src/ alongside the other originals.
+assets/manasvi.jpg

@@ -21,6 +21,17 @@
   pointer-events: none;
   background: linear-gradient(180deg, var(--img-veil), var(--img-tint));
 }
+
+/* Choosing which half survives the crop.
+   Both photograph slots are a portrait 4:5 frame filled with `cover`, so a
+   LANDSCAPE source loses the outer half of its width. people2.webp is
+   1537x1023 — centred, the crop cuts the man on the left through the face.
+   30% slides the window left until both faces and the floor plans between them
+   are whole, and only a hand of the third figure is left at the right edge.
+   Matched on the file rather than on a beat, because the same photograph is in
+   the markup twice: once in the desktop sticky plate, once in the beat's own
+   figure. Replace the file and this line is what you retune. */
+img[src$="people2.webp"] { object-position: 30% 50%; }
 .frame.is-missing::before,
 .plate.is-missing::before {
   content: "Image not loaded";
@@ -50,11 +61,13 @@
   display: block;
   width: 100%;
   height: 100%;
-  /* All three films are landscape (~16:9) and the slot they drop into is the
-     photographs' portrait 4:5, so `cover` keeps roughly the middle half of the
-     width. That is the right default — the frame stays exactly the size it is
-     for the two photograph beats, so the sticky column does not resize as you
-     scroll past — but it is a real crop. If a subject sits off-centre in one of
+  /* The slot they drop into is the photographs' portrait 4:5, and none of the
+     three films matches it: beats 01 and 05 are landscape ~16:9, so `cover`
+     keeps roughly the middle half of their width; beat 03 is portrait 9:16, so
+     `cover` keeps roughly the middle two thirds of its height instead. Either
+     way it is a real crop, and that is the right default — the frame stays
+     exactly the size it is for the two photograph beats, so the sticky column
+     does not resize as you scroll past. If a subject sits off-centre in one of
      them, move that film's crop rather than the frame:
        .clip[data-clip="4"] .clip__video { object-position: 30% 50%; } */
   object-fit: cover;

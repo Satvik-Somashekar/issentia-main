@@ -1,3 +1,7 @@
 .DS_Store
 .claude/
 *.backup.html
+
+# Build inputs, not site content. Camera originals and upscales live here;
+# assets/ holds the encoded cuts the page actually loads. See REBUILD-VIDEO.md.
+media-src/

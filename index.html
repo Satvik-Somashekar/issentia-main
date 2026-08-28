@@ -6,7 +6,7 @@
 <title>Issentia Events</title>
 <meta name="description" content="Issentia Events. A wedding and events studio. One afternoon, and the year of decisions that gets you there." />
 <meta property="og:title" content="Issentia Events" />
-<meta property="og:description" content="A wedding and events studio. Twelve a year." />
+<meta property="og:description" content="A wedding and events studio. One afternoon, and the year of decisions behind it." />
 <meta property="og:image" content="assets/hero-poster.jpg" />
 <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#14160F" media="(prefers-color-scheme: dark)" />
@@ -180,7 +180,8 @@
           <h2 class="display" id="intro-title">A studio for couples who want the day to feel like <em>theirs</em>.</h2>
         </div>
         <div class="intro__aside">
-          <p class="lede">Down to the last hour of it. We plan a small number of weddings and events each year, in full &mdash; from the first conversation to the archive we hand you afterwards.</p>
+          <p class="lede">Down to the last hour of it. We take a small number of weddings and events each year and run them end to end &mdash; design, venues, vendors, hospitality, logistics, budgets &mdash; from the first conversation to the archive we hand you afterwards.</p>
+          <p class="lede">We work across India, most often in the south. And we would rather anticipate something than solve it in front of you.</p>
           <a class="link" href="#story">See how the year goes</a>
         </div>
       </div>
@@ -205,6 +206,13 @@
              preload="none"
              poster="assets/entrance-poster.webp"
              aria-hidden="true" tabindex="-1">
+        <!-- Two cuts of one 3:2 film, the same split the reel uses. On a phone
+             this is a 72dvh band at 150% width — about 590 CSS px — so 1080x720
+             is already more than the screen resolves, and it is half the bytes.
+             `media` is evaluated when the script calls load(), so a phone never
+             requests the 1620px file. The desktop source must stay LAST — the
+             first matching source wins. -->
+        <source src="assets/entrance-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="assets/entrance.mp4" type="video/mp4" />
       </video>
 
@@ -236,10 +244,12 @@
              which is where the beats already say everything. -->
         <div class="stage">
           <div class="stage__frame" id="stage">
-            <!-- The two photograph slots are studio stills: assets/people1.webp and
-                 people2.webp, 704x1184 WebP encoded from the PNGs in media-src/.
-                 They are cover-cropped into the 4:5 frame, so keep replacements
-                 portrait and taller than 4:5 or the crop starts eating heads. -->
+            <!-- The two photograph slots are studio stills: assets/people1.webp
+                 (704x1184) and people2.webp (1537x1023), encoded from the PNGs
+                 in media-src/. Both are cover-cropped into a portrait 4:5 frame,
+                 so a landscape source loses the outer half of its width —
+                 people2 is landscape and carries an object-position in
+                 styles/05-media.css to choose which half survives. -->
             <div class="plate plate--clip is-live" data-plate="0">
               <div class="clip" data-clip="0">
                 <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
@@ -269,7 +279,7 @@
                 </div>
               </div>
             </div>
-            <div class="plate" data-plate="3"><img src="assets/people2.webp" alt="" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <div class="plate" data-plate="3"><img src="assets/people2.webp" alt="" loading="lazy" decoding="async" width="1537" height="1023" /></div>
             <div class="plate plate--clip" data-plate="4">
               <div class="clip" data-clip="4">
                 <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
@@ -307,14 +317,14 @@
             </div>
             <p class="num">01</p>
             <h3>The first conversation</h3>
-            <p>An hour, no slides. You describe the day you keep picturing, and we tell you plainly what it will cost to build it.</p>
+            <p>An hour, no slides. You describe the day you keep picturing, and we tell you plainly what it will take to build it.</p>
           </article>
 
           <article class="beat" data-beat="1">
             <div class="frame beat__figure"><img src="assets/people1.webp" alt="The Issentia team dressing a floral mandap and a candlelit table before guests arrive" loading="lazy" decoding="async" width="704" height="1184" /></div>
             <p class="num">02</p>
             <h3>Finding the room</h3>
-            <p>We walk sites before you do. By the time you see three, we know which one survives rain and which one photographs at dusk.</p>
+            <p>We walk sites before you do. By the time you see three, we know which one survives rain, which one photographs at dusk, and which one your grandmother can cross without help.</p>
           </article>
 
           <article class="beat" data-beat="2">
@@ -338,10 +348,10 @@
           </article>
 
           <article class="beat" data-beat="3">
-            <div class="frame beat__figure"><img src="assets/people2.webp" alt="Two of the team wiring a garland along the head table on the morning of the day" loading="lazy" decoding="async" width="704" height="1184" /></div>
+            <div class="frame beat__figure"><img src="assets/people2.webp" alt="Three of the team going over floor plans across a table in a finished ballroom" loading="lazy" decoding="async" width="1537" height="1023" /></div>
             <p class="num">04</p>
             <h3>The day</h3>
-            <p>Two of us are on site from six in the morning. After that, nobody brings you a single logistics question.</p>
+            <p>Two of us are on site from six in the morning. After that, nobody brings you a single question. You are a guest at your own wedding.</p>
           </article>
 
           <article class="beat" data-beat="4">
@@ -361,20 +371,116 @@
             </div>
             <p class="num">05</p>
             <h3>What you keep</h3>
-            <p>You get the archive: every vendor contact, the final floor plan, all of it. You will want the florist's name again eventually.</p>
+            <p>You get the archive: every vendor contact, the final floor plan, every number we settled. You will want the florist&rsquo;s name again eventually, and we will still have it.</p>
           </article>
         </div>
 
       </div>
 
+    </div>
+  </section>
+
+  <!-- ==================== SECTION FIVE: the founders ====================
+       Two long bios on paper. Each one is a portrait PINNED beside its own
+       copy: the picture holds while the bio scrolls past it. That is the story
+       section's sticky read scaled down, with one difference that matters —
+       each portrait sticks inside its OWN grid row rather than to a single
+       shared stage, so nothing has to decide which picture is live and this
+       section needs no script at all.
+
+       The two rows alternate sides through `.founder--flip`, which reverses
+       the grid TEMPLATE as well as the portrait's `order` — reversing the
+       order alone leaves the tracks where they are and hands the picture the
+       wide copy column. Source order stays picture-then-copy in both.
+       Below 1024 the columns collapse and the sticky is switched off, because
+       a portrait pinned above its own text is just a gap.
+
+         assets/manasvi.webp   640x800,  70 KB
+         assets/satvik.webp    640x801,  22 KB
+
+       Both are pre-cropped to the frame's 4:5 so the encode carries no bytes
+       the crop would throw away, and both are sized to the column rather than
+       to the page: the picture track tops out at 13rem / 208 CSS px, so 640
+       covers it at 3x. Re-encode if that track ever grows — see the width in
+       styles/07-sections.css. They run through --img-filter with the rest of
+       the photographs, which is what holds two snapshots taken years apart,
+       one at night and one in daylight, on the same page.
+  ===================================================================== -->
+  <section class="founders" id="founders" aria-labelledby="founders-title">
+    <div class="wrap">
+
+      <div class="founders__head">
+        <p class="eyebrow">The founders</p>
+        <h2 class="display" id="founders-title">Two people run this studio. You will meet <em>both</em>.</h2>
+        <p class="lede">Issentia is small on purpose. Whoever answers your first email is one of the two who are on site at six in the morning.</p>
+      </div>
+
+      <article class="founder">
+        <div class="founder__portrait">
+          <div class="frame founder__frame">
+            <img src="assets/manasvi.webp" alt="Manasvi, co-founder of Issentia Events" loading="lazy" decoding="async" width="640" height="800" />
+          </div>
+        </div>
+
+        <div class="founder__copy">
+          <p class="founder__role">Co-Founder &middot; Creative &amp; Design</p>
+          <h3 class="founder__name">Manasvi</h3>
+          <p class="founder__lead">Manasvi believes that the most beautiful celebrations are the ones that feel unmistakably personal.</p>
+
+          <div class="founder__body">
+            <p>With a natural eye for design and a deep appreciation for sustainable practices, she transforms a client&rsquo;s vision into thoughtfully conceived spaces and experiences. At Issentia Events, she leads the creative direction of each celebration while working closely with clients, guiding the team, and ensuring that every detail&mdash;from the first concept to on-ground execution&mdash;comes together with intention.</p>
+            <p>What sets her apart is the relationship she builds along the way. Manasvi believes in working with her clients as she would with family&mdash;listening patiently, understanding the details that matter, and being present through every stage of the journey.</p>
+            <p>Her organized nature and calm approach bring structure to the complexity of wedding planning, while her instinct to push those around her to reach their fullest potential ensures that the team grows and shines together.</p>
+          </div>
+
+          <p class="founder__close">She founded Issentia Events from a fascination with the wedding industry and a desire to create celebrations that are not simply beautiful, but <em>meaningful, considered, and entirely their own.</em></p>
+        </div>
+      </article>
+
+      <div class="sprig-rule founders__divider" aria-hidden="true">
+        <svg viewBox="0 0 130 80"><use href="#sprig" /></svg>
+      </div>
+
+      <article class="founder founder--flip">
+        <div class="founder__portrait">
+          <div class="frame founder__frame">
+            <img src="assets/satvik.webp" alt="Satvik, co-founder of Issentia Events" loading="lazy" decoding="async" width="640" height="801" />
+          </div>
+        </div>
+
+        <div class="founder__copy">
+          <p class="founder__role">Co-Founder &middot; Operations &amp; Strategy</p>
+          <h3 class="founder__name">Satvik</h3>
+          <p class="founder__lead">Satvik believes that exceptional experiences are built in the details most people never notice.</p>
+
+          <div class="founder__body">
+            <p>With a sharp eye for detail and a natural instinct for leadership, he oversees the operational and strategic side of <strong>Issentia Events</strong>&mdash;from finances and vendor relationships to client coordination and the many moving parts behind a seamless celebration. His focus is to understand what each client needs, anticipate what they may not have considered, and ensure that every expectation is met with impeccable hospitality.</p>
+            <p>He considers himself both the <strong>brain and nervous system of Issentia</strong>&mdash;thinking ahead, connecting the dots, and taking care of the details that often go unseen, so that every celebration feels effortless from the outside. For him, wedding planning is not simply about execution; it is about creating a journey where clients feel confident, cared for, and certain that they are in the right hands.</p>
+            <p>Issentia is a platform for Satvik to channel his instinctive leadership and forward-thinking vision into experiences that are both ambitious and deeply personal. He brings confidence, clarity, and precision to every interaction, while pushing his team towards outcomes that go beyond what was initially imagined.</p>
+          </div>
+
+          <p class="founder__close">His philosophy is simple: <em>when every detail is taken care of, the experience becomes extraordinary.</em></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION SIX: the enquiry ====================
+       This block used to be the tail of the story section. It is its own
+       section now that the founders sit between the two, but the markup inside
+       is unchanged and `#closing` is still the anchor every CTA on the page
+       points at &mdash; the header button and both hero captions.
+  ===================================================================== -->
+  <section class="enquire" aria-labelledby="enquire-title">
+    <div class="wrap">
       <div class="closing" id="closing">
-        <h2 class="display">We take <span class="accent">twelve</span> weddings a year.</h2>
+        <h2 class="display" id="enquire-title">We take on a <span class="accent">handful</span> of weddings a year.</h2>
         <div class="closing__aside">
-          <p class="lede">If your date is still open, tell us about it. We answer everyone who writes, within a week.</p>
+          <p class="lede">It is the only way to stay this close to any of them. Tell us about your date, and what you are imagining. We will take it from there.</p>
           <a class="btn btn--lg" href="mailto:hello@issentia.studio">Start the conversation <span class="arw" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
-
     </div>
   </section>
 
