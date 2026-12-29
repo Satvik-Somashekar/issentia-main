@@ -1,518 +1,208 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Issentia Events</title>
-<meta name="description" content="Issentia Events. A wedding and events studio. One afternoon, and the year of decisions that gets you there." />
-<meta property="og:title" content="Issentia Events" />
-<meta property="og:description" content="A wedding and events studio. One afternoon, and the year of decisions behind it." />
-<meta property="og:image" content="assets/hero-poster.jpg" />
-<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#14160F" media="(prefers-color-scheme: dark)" />
-
-<!-- First paint is the hero poster, and the film that replaces it is fetched
-     by script, so the browser cannot discover this on its own in time. -->
-<link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Two font requests on purpose.
-     Cormorant Garamond (display) and Jost (UI) are needed in full.
-     Great Vibes is the logotype face and sets exactly one word — "Issentia" —
-     in the header, the hero and the footer. &text= asks Google for a subset
-     containing only those seven glyphs (Iaeinst), which is a few KB instead of
-     the whole face.
-     !! If the logotype wording ever changes, update &text= to match or the new
-     letters will silently fall back to the cursive stack. !!
-     Production note: self-host both with @font-face + font-display:swap. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Issentia&display=swap" />
-
-<!-- Stylesheets load in parallel but APPLY IN THIS ORDER. The cascade depends
-     on it: tokens define what everything else references, and motion and
-     responsive override rules set earlier. Do not reorder. See ARCHITECTURE.md -->
-<link rel="stylesheet" href="styles/01-tokens.css" />
-<link rel="stylesheet" href="styles/02-base.css" />
-<link rel="stylesheet" href="styles/03-mark.css" />
-<link rel="stylesheet" href="styles/04-controls.css" />
-<link rel="stylesheet" href="styles/05-media.css" />
-<link rel="stylesheet" href="styles/06-films.css" />
-<link rel="stylesheet" href="styles/07-sections.css" />
-<link rel="stylesheet" href="styles/08-motion.css" />
-<link rel="stylesheet" href="styles/09-responsive.css" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issentia Events | Wedding planning and design in Bengaluru</title>
+<meta name="description" content="Thoughtfully curated weddings, seamlessly executed. Issentia Events plans and designs weddings in Bengaluru and destination celebrations.">
+<link rel="canonical" href="https://issentiaevents.in/">
+<meta property="og:title" content="Issentia Events | Wedding planning and design in Bengaluru">
+<meta property="og:description" content="Thoughtfully curated weddings, seamlessly executed. Issentia Events plans and designs weddings in Bengaluru and destination celebrations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://issentiaevents.in/">
+<meta property="og:image" content="https://issentiaevents.in/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#244536">
+<link rel="icon" href="/assets/img/icon.png">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/logo-dark-900.webp">
+<link rel="stylesheet" href="/styles/site.css">
+<script type="module" src="/scripts/site.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<a class="skip" href="#intro">Skip to the studio</a>
-<div class="grain" aria-hidden="true"></div>
-
-<!-- The olive sprig from the mark, defined once and referenced everywhere. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <path id="lf" d="M0 0 C 3.2 -6.4 11.4 -10.4 20 -9.6 C 18.2 -2.4 9 2 0 0 Z" />
-    <symbol id="sprig" viewBox="0 0 130 80">
-      <path d="M4 72 C 42 66 80 42 126 10"
-            fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round" opacity="0.9" />
-      <g fill="currentColor">
-        <use href="#lf" transform="translate(15.4,69.7) rotate(-30.4)" />
-        <use href="#lf" transform="translate(34.9,63.4) rotate(-37.6) scale(1.05)" />
-        <use href="#lf" transform="translate(54.8,54.5) rotate(-43.1) scale(1.05)" />
-        <use href="#lf" transform="translate(75.4,43.2) rotate(-47.0) scale(0.98)" />
-        <use href="#lf" transform="translate(95.4,30.7) rotate(-49.4) scale(0.86)" />
-        <use href="#lf" transform="translate(113.8,18.4) rotate(-50.7) scale(0.72)" />
-        <use href="#lf" transform="translate(25.1,66.9) rotate(-3.5) scale(0.94,-0.94)" />
-        <use href="#lf" transform="translate(44.8,59.3) rotate(-9.8) scale(1,-1)" />
-        <use href="#lf" transform="translate(65.0,49.1) rotate(-14.5) scale(0.96,-0.96)" />
-        <use href="#lf" transform="translate(85.3,37.2) rotate(-17.6) scale(0.86,-0.86)" />
-        <use href="#lf" transform="translate(105.2,24.3) rotate(-19.5) scale(0.74,-0.74)" />
-      </g>
-    </symbol>
-  </defs>
-</svg>
-
-<header class="header" id="header">
-  <div class="wrap">
-    <a class="lockup lockup--mark" href="#top" aria-label="Issentia Events, back to top">
-      <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
-      <span class="lockup__sub" aria-hidden="true">Events</span>
-    </a>
-    <a class="btn btn--quiet" href="#closing">Enquire <span class="arw" aria-hidden="true">&rarr;</span></a>
-  </div>
+<header class="header header--home">
+  <button class="header__menu" type="button" aria-haspopup="dialog"><span class="header__bars" aria-hidden="true"></span><span>Menu</span></button>
+  <a class="header__logo" href="/" aria-label="Issentia Events, home">
+    <img class="on-light" src="/assets/img/logo-dark-300.webp" width="300" height="109" alt="">
+    <img class="on-dark" src="/assets/img/logo-light-300.webp" width="300" height="109" alt="">
+  </a>
+  <a class="header__cta" href="/enquire/"><span>Enquire</span></a>
 </header>
 
-<main id="top">
+<dialog class="menu" aria-label="Menu">
+  <div class="menu__in">
+    <button class="menu__close" type="button" data-close><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19"/></svg><span>Close</span></button>
+    <nav class="menu__nav" aria-label="Main">
+      <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><details><summary>Services</summary><div class="menu__sub">
+            <a href="/services/">All services</a>
+            <a href="/services/#planning">Wedding Planning &amp; Management</a>
+            <a href="/services/#design">Creative Direction &amp; Event Design</a>
+            <a href="/services/#guests">Guest Experience &amp; Hospitality</a>
+            <a href="/services/#coordination">Vendor &amp; Event Coordination</a>
+          </div></details></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/enquire/">Enquire</a></li>
+      </ul>
+      <p class="menu__foot"><a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a><a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram</a></p>
+    </nav>
+    <img class="menu__photo" src="/assets/img/bamboo-walk-691.webp" srcset="/assets/img/bamboo-walk-640.webp 640w, /assets/img/bamboo-walk-691.webp 691w" sizes="38vw" width="691" height="1444" alt="" loading="lazy" decoding="async">
+  </div>
+</dialog>
 
-  <!-- ==================== SECTION ONE: the reel ====================
-       The film is SCRUBBED BY SCROLL, not played. It never autoplays and never
-       loops: every frame is a pure function of how far you are through the
-       pinned region, so it runs forward as you scroll down, backward as you
-       scroll up, and holds wherever you stop.
+<main id="main">
+<section class="hero">
+  <img class="hero__img" src="/assets/img/lake-day-1094.webp" srcset="/assets/img/lake-day-640.webp 640w, /assets/img/lake-day-1094.webp 1094w" sizes="(max-aspect-ratio: 11/10) 110vh, 100vw" width="1094" height="1003" alt="A floral walkway leading to a mandap on the water" fetchpriority="high">
+  <div class="hero__copy">
+    <h1><img class="hero__logo" src="/assets/img/logo-dark-900.webp" width="900" height="327" alt="Issentia Events" fetchpriority="high"></h1>
+    <p>Where every detail has meaning.</p>
+  </div>
+</section>
 
-       Two things follow from that, and both are load-bearing:
-
-       1. assets/hero.mp4 is encoded ALL-INTRA (-g 1, every frame a keyframe).
-          A normal encode only keyframes every second or two, so each seek makes
-          the browser decode from the last keyframe forward and the scrub visibly
-          stutters. Re-encode with a long GOP and this section breaks.
-       2. It is the plain 95-frame source, NOT the boomerang the looping version
-          used. Scrolling back up already plays it in reverse, so a pre-reversed
-          tail would just be dead weight.
-
-         assets/hero.mp4          H.264 all-intra, 3.0 MB, 95 frames, 3.96s
-         assets/hero-poster.jpg   first frame; shown while buffering and to
-                                  reduced-motion visitors.
-       There is deliberately no WebM: VP9 all-intra came out at 8.6 MB, ~3x the
-       H.264, and one source keeps seek behaviour identical across browsers.
-       To rebuild after replacing the source, see REBUILD-VIDEO.md.
-       The scrub length is derived from the number of .reel__step elements below.
-  =================================================================== -->
-  <section class="reel" id="reel" aria-label="Issentia Events">
-    <div class="reel__sticky" id="reelStage">
-
-      <!-- No autoplay, no loop: scroll position is the only thing that moves
-           this. preload starts at "none" and the script raises it to "auto" —
-           the scrub needs the whole file buffered or seeking stalls mid-drag,
-           but without JS there is no scrub at all, so a reduced-motion visitor
-           (or anyone with JS off) should never pay 3 MB for a still frame. The
-           poster is the fallback in both cases. -->
-      <video class="reel__video" id="reelVideo"
-             muted playsinline
-             preload="none"
-             poster="assets/hero-poster.webp"
-             aria-hidden="true" tabindex="-1">
-        <!-- Phones take a 720p cut of the same all-intra encode: 1.4 MB instead
-             of 2.9 MB, and invisible under the paper veil at that size. `media`
-             is evaluated when the script calls load(), so a phone never fetches
-             the 1080p file at all. The desktop source must stay LAST — the
-             first matching source wins. -->
-        <source src="assets/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="assets/hero.mp4" type="video/mp4" />
-      </video>
-
-      <div class="reel__scrim" aria-hidden="true"></div>
-
-      <div class="reel__stack">
-
-        <div class="cap is-live" data-cap="0">
-          <h1 class="lockup">
-            <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
-            <span class="lockup__sub" aria-hidden="true">Events</span>
-            <span class="sr-only">Issentia Events</span>
-          </h1>
-          <p class="cap__sub">Weddings &amp; celebrations</p>
-        </div>
-
-        <div class="cap" data-cap="1">
-          <p class="cap__line">The day is <em>yours</em>.<br />The year is <em>ours</em>.</p>
-        </div>
-
-        <div class="cap" data-cap="2">
-          <p class="cap__line">Yours, <em>exactly</em>.</p>
-          <p class="cap__note">Tell us the date. We answer everyone who writes, within a week.</p>
-          <div class="cap__cta">
-            <a class="btn btn--lg" href="#closing">Start the conversation <span class="arw" aria-hidden="true">&rarr;</span></a>
-          </div>
-        </div>
-
-      </div>
-
-      <p class="reel__cue" aria-hidden="true">Scroll</p>
-      <p class="reel__fallback">Film not loaded</p>
+<section class="section">
+  <div class="wrap intro">
+    <h2>Every celebration begins with a story. Bringing it to life should be just as memorable as the occasion itself.</h2>
+    <div>
+      <p>We specialise in thoughtfully curated weddings, from intimate ceremonies to elaborate multi-day celebrations. Our role is to take care of the complexities, so you can be present for the moments that matter.</p>
+      <a class="link" href="/about/">About Issentia</a>
     </div>
+  </div>
+</section>
 
-    <!-- Scroll track. One step per caption. -->
-    <div class="reel__steps" aria-hidden="true">
-      <div class="reel__step" data-step="0"></div>
-      <div class="reel__step" data-step="1"></div>
-      <div class="reel__step" data-step="2"></div>
+<section class="section" style="padding-top: 0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Our Wedding Services</h2>
+      <p class="aside">A complete wedding experience, thoughtfully brought together.</p>
     </div>
-  </section>
-
-  <!-- ==================== SECTION TWO: the statement ==================== -->
-  <section class="intro" id="intro" aria-labelledby="intro-title">
-    <div class="wrap">
-      <div class="intro__grid">
-        <div>
-          <p class="eyebrow">The studio</p>
-          <h2 class="display" id="intro-title">A studio for couples who want the day to feel like <em>theirs</em>.</h2>
-        </div>
-        <div class="intro__aside">
-          <p class="lede">Down to the last hour of it. We take a small number of weddings and events each year and run them end to end &mdash; design, venues, vendors, hospitality, logistics, budgets &mdash; from the first conversation to the archive we hand you afterwards.</p>
-          <p class="lede">We work across India, most often in the south. And we would rather anticipate something than solve it in front of you.</p>
-          <a class="link" href="#story">See how the year goes</a>
-        </div>
-      </div>
-
-      <div class="sprig-rule intro__divider" aria-hidden="true">
-        <svg viewBox="0 0 130 80"><use href="#sprig" /></svg>
-      </div>
+    <div class="cards">
+      <a class="card" href="/services/#planning">
+        <div class="card__img"><img src="/assets/img/procession-1019.webp" srcset="/assets/img/procession-640.webp 640w, /assets/img/procession-1019.webp 1019w" sizes="(max-width: 1000px) 50vw, 24vw" width="1019" height="1170" alt="The bride carried in under a floral canopy" loading="lazy" decoding="async"></div>
+        <h3>Wedding Planning &amp; Management</h3>
+        <p>From full planning to coordination on the day.</p>
+      </a>
+      <a class="card" href="/services/#design">
+        <div class="card__img"><img src="/assets/img/candles-1170.webp" srcset="/assets/img/candles-640.webp 640w, /assets/img/candles-1100.webp 1100w, /assets/img/candles-1170.webp 1170w" sizes="(max-width: 1000px) 50vw, 24vw" width="1170" height="624" alt="Candles in glass among white flowers" loading="lazy" decoding="async"></div>
+        <h3>Creative Direction &amp; Event Design</h3>
+        <p>Concept, decor, florals and light.</p>
+      </a>
+      <a class="card" href="/services/#guests">
+        <div class="card__img"><img src="/assets/img/haldi-sign-962.webp" srcset="/assets/img/haldi-sign-640.webp 640w, /assets/img/haldi-sign-962.webp 962w" sizes="(max-width: 1000px) 50vw, 24vw" width="962" height="1302" alt="A draped yellow welcome sign with sunflowers" loading="lazy" decoding="async"></div>
+        <h3>Guest Experience &amp; Hospitality</h3>
+        <p>RSVPs, rooms, travel and a warm welcome.</p>
+      </a>
+      <a class="card" href="/services/#coordination">
+        <div class="card__img"><img src="/assets/img/wishing-tree-984.webp" srcset="/assets/img/wishing-tree-640.webp 640w, /assets/img/wishing-tree-984.webp 984w" sizes="(max-width: 1000px) 50vw, 24vw" width="984" height="656" alt="An evening stage with chandeliers and floral pillars" loading="lazy" decoding="async"></div>
+        <h3>Vendor &amp; Event Coordination</h3>
+        <p>Every vendor, cue and check on the ground.</p>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ==================== SECTION THREE: the setting ====================
-       The second scrubbed film. Same rules as the reel — all-intra encode,
-       never played, frame driven by scroll position. Its preload is deferred
-       until the reader is within about a screen and a half, so the page does
-       not pull 5 MB of film up front.
-  ===================================================================== -->
-  <section class="film" id="entrance" aria-labelledby="entrance-title">
-    <div class="film__sticky" id="entranceStage">
-
-      <video class="film__video" id="entranceVideo"
-             muted playsinline
-             preload="none"
-             poster="assets/entrance-poster.webp"
-             aria-hidden="true" tabindex="-1">
-        <!-- Two cuts of one 3:2 film, the same split the reel uses. On a phone
-             this is a 72dvh band at 150% width — about 590 CSS px — so 1080x720
-             is already more than the screen resolves, and it is half the bytes.
-             `media` is evaluated when the script calls load(), so a phone never
-             requests the 1620px file. The desktop source must stay LAST — the
-             first matching source wins. -->
-        <source src="assets/entrance-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="assets/entrance.mp4" type="video/mp4" />
-      </video>
-
-      <div class="film__inner">
-        <p class="eyebrow eyebrow--center">The setting</p>
-        <h2 class="display film__line" id="entrance-title">It arrives looking <em>effortless</em>.</h2>
-      </div>
-
-      <p class="reel__fallback film__fallback">Film not loaded</p>
+<section class="feature">
+  <img src="/assets/img/lake-dusk-1470.webp" srcset="/assets/img/lake-dusk-640.webp 640w, /assets/img/lake-dusk-1100.webp 1100w, /assets/img/lake-dusk-1470.webp 1470w" sizes="100vw" width="1470" height="2074" alt="A flower-lined walkway to a mandap over the water at sunset" loading="lazy" decoding="async">
+  <div class="wrap">
+    <h2 class="h1">Our Work</h2>
+    <p class="aside">A glimpse into the celebrations we’ve had the pleasure of bringing to life.</p>
+    <p>An evening celebration overlooking the water, brought together through thoughtful floral detailing, warm lighting and an intimate sundowner setting.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="pair">
+      <figure>
+        <img src="/assets/img/haldi-stage-1600.webp" srcset="/assets/img/haldi-stage-640.webp 640w, /assets/img/haldi-stage-1100.webp 1100w, /assets/img/haldi-stage-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 55vw" width="1600" height="1196" alt="A haldi stage banked with sunflowers and marigolds against living bamboo" loading="lazy" decoding="async">
+        <figcaption><h3>A haldi in the bamboo grove</h3><p>Sunflowers and marigolds banked against living bamboo, framed by brass lamps and lotus stands.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/img/welcome-sign-1553.webp" srcset="/assets/img/welcome-sign-640.webp 640w, /assets/img/welcome-sign-1100.webp 1100w, /assets/img/welcome-sign-1553.webp 1553w" sizes="(max-width: 760px) 90vw, 32vw" width="1553" height="2197" alt="A welcome board framed in white roses and lilies, lit by candles" loading="lazy" decoding="async">
+        <figcaption><h3>White blooms, candlelight</h3><p><a class="link" href="/work/">See the gallery</a></p></figcaption>
+      </figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ==================== SECTION FOUR: the story ==================== -->
-  <section class="story" id="story" aria-labelledby="story-title">
-    <div class="wrap">
-
-      <div class="story__head">
-        <p class="eyebrow">How the year goes</p>
-        <h2 class="display" id="story-title">A wedding is one afternoon and a year of decisions.</h2>
-        <p class="lede">Here is how that year goes when we run it.</p>
-      </div>
-
-      <div class="story__grid">
-
-        <!-- Three of the five slots are films rather than photographs. They are
-             played, never scrubbed, and only the live one is ever loaded or
-             running. The stage is no longer aria-hidden because it now carries
-             real controls; the films themselves stay hidden from the reader,
-             which is where the beats already say everything. -->
-        <div class="stage">
-          <div class="stage__frame" id="stage">
-            <!-- The two photograph slots are studio stills: assets/people1.webp
-                 (704x1184) and people2.webp (1537x1023), encoded from the PNGs
-                 in media-src/. Both are cover-cropped into a portrait 4:5 frame,
-                 so a landscape source loses the outer half of its width —
-                 people2 is landscape and carries an object-position in
-                 styles/05-media.css to choose which half survives. -->
-            <div class="plate plate--clip is-live" data-plate="0">
-              <div class="clip" data-clip="0">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/thotti-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/thotti.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the first conversation film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the first conversation film">Sound off</button>
-                </div>
-              </div>
-            </div>
-            <div class="plate" data-plate="1"><img src="assets/people1.webp" alt="" loading="lazy" decoding="async" width="704" height="1184" /></div>
-            <div class="plate plate--clip" data-plate="2">
-              <div class="clip" data-clip="2">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/rave-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/rave.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the year in between film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the year in between film">Sound off</button>
-                </div>
-              </div>
-            </div>
-            <div class="plate" data-plate="3"><img src="assets/people2.webp" alt="" loading="lazy" decoding="async" width="1537" height="1023" /></div>
-            <div class="plate plate--clip" data-plate="4">
-              <div class="clip" data-clip="4">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/reception-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/reception.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the what you keep film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the what you keep film">Sound off</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="beats" id="beats">
-          <span class="beats__progress" id="progress" aria-hidden="true"></span>
-
-          <article class="beat is-live" data-beat="0">
-            <div class="frame beat__figure beat__figure--clip">
-              <div class="clip" data-clip="0">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/thotti-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/thotti.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the first conversation film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the first conversation film">Sound off</button>
-                </div>
-              </div>
-            </div>
-            <p class="num">01</p>
-            <h3>The first conversation</h3>
-            <p>An hour, no slides. You describe the day you keep picturing, and we tell you plainly what it will take to build it.</p>
-          </article>
-
-          <article class="beat" data-beat="1">
-            <div class="frame beat__figure"><img src="assets/people1.webp" alt="The Issentia team dressing a floral mandap and a candlelit table before guests arrive" loading="lazy" decoding="async" width="704" height="1184" /></div>
-            <p class="num">02</p>
-            <h3>Finding the room</h3>
-            <p>We walk sites before you do. By the time you see three, we know which one survives rain, which one photographs at dusk, and which one your grandmother can cross without help.</p>
-          </article>
-
-          <article class="beat" data-beat="2">
-            <div class="frame beat__figure beat__figure--clip">
-              <div class="clip" data-clip="2">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/rave-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/rave.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the year in between film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the year in between film">Sound off</button>
-                </div>
-              </div>
-            </div>
-            <p class="num">03</p>
-            <h3>The year in between</h3>
-            <p>Contracts, tastings, a floor plan that changes six times. This is the part nobody photographs, and it is most of the work.</p>
-          </article>
-
-          <article class="beat" data-beat="3">
-            <div class="frame beat__figure"><img src="assets/people2.webp" alt="Three of the team going over floor plans across a table in a finished ballroom" loading="lazy" decoding="async" width="1537" height="1023" /></div>
-            <p class="num">04</p>
-            <h3>The day</h3>
-            <p>Two of us are on site from six in the morning. After that, nobody brings you a single question. You are a guest at your own wedding.</p>
-          </article>
-
-          <article class="beat" data-beat="4">
-            <div class="frame beat__figure beat__figure--clip">
-              <div class="clip" data-clip="4">
-                <!-- Played, not scrubbed: normal encode, loops, starts muted. preload is
-                     "none" until this beat is the live one — see scripts/story-clips.js. -->
-                <video class="clip__video" preload="none" loop muted playsinline
-                       poster="assets/reception-poster.webp" aria-hidden="true" tabindex="-1">
-                  <source src="assets/reception.mp4" type="video/mp4" />
-                </video>
-                <div class="clip__bar">
-                  <button class="clip__btn" type="button" data-clip-play aria-label="Pause the what you keep film">Pause</button>
-                  <button class="clip__btn" type="button" data-clip-sound aria-pressed="false" aria-label="Turn sound on for the what you keep film">Sound off</button>
-                </div>
-              </div>
-            </div>
-            <p class="num">05</p>
-            <h3>What you keep</h3>
-            <p>You get the archive: every vendor contact, the final floor plan, every number we settled. You will want the florist&rsquo;s name again eventually, and we will still have it.</p>
-          </article>
-        </div>
-
-      </div>
-
+<section class="section on-sage">
+  <div class="wrap why">
+    <div>
+      <h2>Why Issentia</h2>
+      <p class="aside">The difference is in the details.</p>
     </div>
-  </section>
+    <ul class="rules">
+      <li><h3>A Personal Approach</h3><p>Every celebration is shaped around the people behind it.</p></li>
+      <li><h3>Creative Thinking</h3><p>Distinctive concepts that go beyond conventional event styling.</p></li>
+      <li><h3>Thoughtful Planning</h3><p>Careful attention to the details that make the overall experience seamless.</p></li>
+      <li><h3>Conscious Choices</h3><p>Encouraging more mindful and responsible celebrations wherever practical.</p></li>
+      <li><h3>Seamless Execution</h3><p>Bringing every element together with clarity, care and precision.</p></li>
+    </ul>
+    <div class="why__img"><img src="/assets/img/lily-column-380.webp" srcset="/assets/img/lily-column-380.webp 380w" sizes="20vw" width="380" height="1958" alt="" loading="lazy" decoding="async"></div>
+  </div>
+</section>
 
-  <!-- ==================== SECTION FIVE: the founders ====================
-       Two long bios on paper. Each one is a portrait PINNED beside its own
-       copy: the picture holds while the bio scrolls past it. That is the story
-       section's sticky read scaled down, with one difference that matters —
-       each portrait sticks inside its OWN grid row rather than to a single
-       shared stage, so nothing has to decide which picture is live and this
-       section needs no script at all.
+<!-- Appears once scripts/config.js holds at least one testimonial. -->
+<section class="section quotes" aria-labelledby="quotes-title" hidden>
+  <div class="wrap">
+    <h2 id="quotes-title">Testimonials</h2>
+    <p class="aside">A few words from the people we’ve celebrated with.</p>
+    <ul class="reviews"></ul>
+    <a class="link" target="_blank" rel="noopener" hidden>Read all reviews on Google</a>
+  </div>
+</section>
 
-       The two rows alternate sides through `.founder--flip`, which reverses
-       the grid TEMPLATE as well as the portrait's `order` — reversing the
-       order alone leaves the tracks where they are and hands the picture the
-       wide copy column. Source order stays picture-then-copy in both.
-       Below 1024 the columns collapse and the sticky is switched off, because
-       a portrait pinned above its own text is just a gap.
-
-         assets/manasvi.webp   640x800,  50 KB
-         assets/satvik.webp    640x801,  22 KB
-
-       Both are pre-cropped to the frame's 4:5 so the encode carries no bytes
-       the crop would throw away, and both are sized to the column rather than
-       to the page: the picture track tops out at 13rem / 208 CSS px, so 640
-       covers it at 3x. Re-encode if that track ever grows — see the width in
-       styles/07-sections.css. They run through --img-filter with the rest of
-       the photographs, which is what holds two snapshots taken years apart,
-       one at night and one in daylight, on the same page.
-  ===================================================================== -->
-  <section class="founders" id="founders" aria-labelledby="founders-title">
-    <div class="wrap">
-
-      <div class="founders__head">
-        <p class="eyebrow">The founders</p>
-        <h2 class="display" id="founders-title">Two people run this studio. You will meet <em>both</em>.</h2>
-        <p class="lede">Issentia is small on purpose. Whoever answers your first email is one of the two who are on site at six in the morning.</p>
-      </div>
-
-      <article class="founder">
-        <div class="founder__portrait">
-          <div class="frame founder__frame">
-            <img src="assets/manasvi.webp" alt="Manasvi, co-founder of Issentia Events" loading="lazy" decoding="async" width="640" height="800" />
-          </div>
-        </div>
-
-        <div class="founder__copy">
-          <p class="founder__role">Co-Founder &middot; Creative &amp; Design</p>
-          <h3 class="founder__name">Manasvi</h3>
-          <p class="founder__lead">Manasvi believes that the most beautiful celebrations are the ones that feel unmistakably personal.</p>
-
-          <div class="founder__body">
-            <p>With a natural eye for design and a deep appreciation for sustainable practices, she transforms a client&rsquo;s vision into thoughtfully conceived spaces and experiences. At Issentia Events, she leads the creative direction of each celebration while working closely with clients, guiding the team, and ensuring that every detail&mdash;from the first concept to on-ground execution&mdash;comes together with intention.</p>
-            <p>What sets her apart is the relationship she builds along the way. Manasvi believes in working with her clients as she would with family&mdash;listening patiently, understanding the details that matter, and being present through every stage of the journey.</p>
-            <p>Her organized nature and calm approach bring structure to the complexity of wedding planning, while her instinct to push those around her to reach their fullest potential ensures that the team grows and shines together.</p>
-          </div>
-
-          <p class="founder__close">She founded Issentia Events from a fascination with the wedding industry and a desire to create celebrations that are not simply beautiful, but <em>meaningful, considered, and entirely their own.</em></p>
-        </div>
-      </article>
-
-      <div class="sprig-rule founders__divider" aria-hidden="true">
-        <svg viewBox="0 0 130 80"><use href="#sprig" /></svg>
-      </div>
-
-      <article class="founder founder--flip">
-        <div class="founder__portrait">
-          <div class="frame founder__frame">
-            <img src="assets/satvik.webp" alt="Satvik, co-founder of Issentia Events" loading="lazy" decoding="async" width="640" height="801" />
-          </div>
-        </div>
-
-        <div class="founder__copy">
-          <p class="founder__role">Co-Founder &middot; Operations &amp; Strategy</p>
-          <h3 class="founder__name">Satvik</h3>
-          <p class="founder__lead">Satvik believes that exceptional experiences are built in the details most people never notice.</p>
-
-          <div class="founder__body">
-            <p>With a sharp eye for detail and a natural instinct for leadership, he oversees the operational and strategic side of <strong>Issentia Events</strong>&mdash;from finances and vendor relationships to client coordination and the many moving parts behind a seamless celebration. His focus is to understand what each client needs, anticipate what they may not have considered, and ensure that every expectation is met with impeccable hospitality.</p>
-            <p>He considers himself both the <strong>brain and nervous system of Issentia</strong>&mdash;thinking ahead, connecting the dots, and taking care of the details that often go unseen, so that every celebration feels effortless from the outside. For him, wedding planning is not simply about execution; it is about creating a journey where clients feel confident, cared for, and certain that they are in the right hands.</p>
-            <p>Issentia is a platform for Satvik to channel his instinctive leadership and forward-thinking vision into experiences that are both ambitious and deeply personal. He brings confidence, clarity, and precision to every interaction, while pushing his team towards outcomes that go beyond what was initially imagined.</p>
-          </div>
-
-          <p class="founder__close">His philosophy is simple: <em>when every detail is taken care of, the experience becomes extraordinary.</em></p>
-        </div>
-      </article>
-
+<section class="section">
+  <div class="wrap faq">
+    <div>
+      <h2>Good to know</h2>
+      <details name="faq"><summary>Where is Issentia based?</summary><p>We are based in Bengaluru, and available for destination celebrations.</p></details>
+      <details name="faq"><summary>Do you plan the whole wedding, or only part of it?</summary><p>Either. We offer full-service planning, partial planning and consultation, and coordination for the wedding day itself.</p></details>
+      <details name="faq"><summary>Do you look after decor and design as well?</summary><p>Yes. We develop the concept and theme, then carry it through decor, florals, tablescapes, lighting and personalised details.</p></details>
+      <details name="faq"><summary>Can you help with guests travelling in?</summary><p>Yes. We manage RSVPs, room allocation, travel and transport, welcome hampers, hospitality desks and on-ground support.</p></details>
+      <details name="faq"><summary>Can our wedding be more environmentally conscious?</summary><p>Yes. We encourage reusable decor, natural materials, thoughtful floral choices, local sourcing and responsible waste management wherever practical.</p></details>
+      <details name="faq"><summary>How do we begin?</summary><p>Send us an <a href="/enquire/">enquiry</a> with whatever you know so far. We begin by understanding your vision, priorities and preferences.</p></details>
     </div>
-  </section>
+    <img src="/assets/img/couple-door-1058.webp" srcset="/assets/img/couple-door-640.webp 640w, /assets/img/couple-door-1058.webp 1058w" sizes="(max-width: 760px) 90vw, 38vw" width="1058" height="1361" alt="A couple seated before a carved wooden door hung with garlands" loading="lazy" decoding="async">
+  </div>
+</section>
 
-  <!-- ==================== SECTION SIX: the enquiry ====================
-       This block used to be the tail of the story section. It is its own
-       section now that the founders sit between the two, but the markup inside
-       is unchanged and `#closing` is still the anchor every CTA on the page
-       points at &mdash; the header button and both hero captions.
-  ===================================================================== -->
-  <section class="enquire" aria-labelledby="enquire-title">
-    <div class="wrap">
-      <div class="closing" id="closing">
-        <h2 class="display" id="enquire-title">We take on a <span class="accent">handful</span> of weddings a year.</h2>
-        <div class="closing__aside">
-          <p class="lede">It is the only way to stay this close to any of them. Tell us about your date, and what you are imagining. We will take it from there.</p>
-          <a class="btn btn--lg" href="mailto:celebrations@issentiaevents.in">Start the conversation <span class="arw" aria-hidden="true">&rarr;</span></a>
-          <p class="closing__social">Or see the most recent work on <a class="link" href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="on-green section cta">
+  <div class="wrap">
+    <h2 class="h1">Your Story.<br>Our Thoughtful Execution.</h2>
+    <p>Every wedding deserves an approach as individual as the people celebrating it. Let’s create something meaningful, memorable and entirely yours.</p>
+    <a class="btn" href="/enquire/">Tell us about your wedding</a>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__mark">
-      <span class="lockup">
-        <span class="lockup__script" aria-hidden="true">Issentia<svg class="lockup__sprig" viewBox="0 0 130 80" aria-hidden="true"><use href="#sprig" /></svg></span>
-        <span class="lockup__sub" aria-hidden="true">Events</span>
-        <span class="sr-only">Issentia Events</span>
-      </span>
+    <div class="footer__top">
+      <div>
+        <img src="/assets/img/logo-light-300.webp" width="300" height="109" alt="Issentia Events" loading="lazy">
+        <p class="aside">Where every detail has meaning.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/enquire/">Enquire</a></li>
+        </ul>
+      </nav>
+      <ul>
+        <li><a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a></li>
+        <li><a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram: @issentia_events</a></li>
+        <li>Bengaluru, and available for destination celebrations</li>
+      </ul>
     </div>
-    <div class="footer__meta">
-      <span class="footer__links">
-        <a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a>
-        <a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram</a>
-      </span>
-      <span>&copy; 2026 Issentia Events</span>
-    </div>
+    <p class="footer__base">&copy; 2026 Issentia Events</p>
   </div>
 </footer>
-
-<!-- The pointer over a film. Follows the real cursor, which is hidden while
-     it is up, and reads Play or Pause depending on what a click would do.
-     Inert until scripts/story-clips.js picks it up, and never shown to a
-     coarse pointer. -->
-<div class="clip-cursor" id="clipCursor" aria-hidden="true"><span class="clip-cursor__label">Play</span></div>
-
-<script type="module" src="scripts/main.js"></script>
-
 </body>
 </html>

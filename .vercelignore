@@ -17,7 +17,6 @@ media-src/
 #    readable by anyone who guessed the filename, and they describe how the
 #    site is put together rather than being part of it.
 ARCHITECTURE.md
-REBUILD-VIDEO.md
 scripts/dev-server.py
 .claude/
 *.backup.html

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquire | Issentia Events</title>
+<meta name="description" content="Tell Issentia Events about your wedding. Share your date, city and what you have in mind, and we will take it from there.">
+<link rel="canonical" href="https://issentiaevents.in/enquire/">
+<meta property="og:title" content="Enquire | Issentia Events">
+<meta property="og:description" content="Tell Issentia Events about your wedding. Share your date, city and what you have in mind, and we will take it from there.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://issentiaevents.in/enquire/">
+<meta property="og:image" content="https://issentiaevents.in/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#244536">
+<link rel="icon" href="/assets/img/icon.png">
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/site.css">
+<script type="module" src="/scripts/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <button class="header__menu" type="button" aria-haspopup="dialog"><span class="header__bars" aria-hidden="true"></span><span>Menu</span></button>
+  <a class="header__logo" href="/" aria-label="Issentia Events, home">
+    <img class="on-light" src="/assets/img/logo-dark-300.webp" width="300" height="109" alt="">
+    <img class="on-dark" src="/assets/img/logo-light-300.webp" width="300" height="109" alt="">
+  </a>
+  <a class="header__cta" href="/enquire/"><span>Enquire</span></a>
+</header>
+
+<dialog class="menu" aria-label="Menu">
+  <div class="menu__in">
+    <button class="menu__close" type="button" data-close><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19"/></svg><span>Close</span></button>
+    <nav class="menu__nav" aria-label="Main">
+      <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><details><summary>Services</summary><div class="menu__sub">
+            <a href="/services/">All services</a>
+            <a href="/services/#planning">Wedding Planning &amp; Management</a>
+            <a href="/services/#design">Creative Direction &amp; Event Design</a>
+            <a href="/services/#guests">Guest Experience &amp; Hospitality</a>
+            <a href="/services/#coordination">Vendor &amp; Event Coordination</a>
+          </div></details></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/enquire/" aria-current="page">Enquire</a></li>
+      </ul>
+      <p class="menu__foot"><a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a><a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram</a></p>
+    </nav>
+    <img class="menu__photo" src="/assets/img/bamboo-walk-691.webp" srcset="/assets/img/bamboo-walk-640.webp 640w, /assets/img/bamboo-walk-691.webp 691w" sizes="38vw" width="691" height="1444" alt="" loading="lazy" decoding="async">
+  </div>
+</dialog>
+
+<main id="main">
+<section class="page-head section">
+  <div class="wrap">
+    <div class="head">
+      <h1>Tell us about your wedding</h1>
+      <p class="aside">Share what you know so far. The rest can wait for our first conversation.</p>
+    </div>
+    <div class="enquire">
+      <div>
+        <form class="form" novalidate>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required aria-describedby="name-error" autocomplete="name"><p class="field__error" id="name-error"></p></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required aria-describedby="phone-error" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\) \-]{8,20}"><p class="field__error" id="phone-error"></p></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required aria-describedby="email-error" autocomplete="email"><p class="field__error" id="email-error"></p></div>
+          <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required aria-describedby="date-error"><p class="field__error" id="date-error"></p>
+            <label class="check"><input type="checkbox" name="undecided"> Not decided yet</label></div>
+          <div class="field"><label for="place">City or venue <small>(optional)</small></label><input id="place" name="place" type="text"></div>
+          <div class="field"><label for="guests">Number of guests <small>(optional)</small></label><input id="guests" name="guests" type="text" placeholder="An estimate is fine"></div>
+          <fieldset class="full"><legend>Which functions are you planning? <small>(optional)</small></legend><div class="chips">
+          <label><input type="checkbox" name="functions" value="Engagement"><span>Engagement</span></label>
+          <label><input type="checkbox" name="functions" value="Haldi"><span>Haldi</span></label>
+          <label><input type="checkbox" name="functions" value="Mehendi"><span>Mehendi</span></label>
+          <label><input type="checkbox" name="functions" value="Sangeet"><span>Sangeet</span></label>
+          <label><input type="checkbox" name="functions" value="Wedding"><span>Wedding</span></label>
+          <label><input type="checkbox" name="functions" value="Reception"><span>Reception</span></label>
+          </div></fieldset>
+          <fieldset class="full"><legend>What would you like help with? <small>(optional)</small></legend><div class="chips">
+          <label><input type="checkbox" name="services" value="Planning &amp; management"><span>Planning &amp; management</span></label>
+          <label><input type="checkbox" name="services" value="Design &amp; decor"><span>Design &amp; decor</span></label>
+          <label><input type="checkbox" name="services" value="Guest hospitality"><span>Guest hospitality</span></label>
+          <label><input type="checkbox" name="services" value="Vendor &amp; event coordination"><span>Vendor &amp; event coordination</span></label>
+          </div></fieldset>
+          <div class="field full"><label for="budget">Budget range <small>(optional)</small></label><input id="budget" name="budget" type="text"></div>
+          <div class="field full"><label for="message">Anything else we should know? <small>(optional)</small></label><textarea id="message" name="message" rows="4"></textarea></div>
+          <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <div class="full"><button class="btn" type="submit">Send enquiry</button><p class="form__status" role="status"></p></div>
+        </form>
+        <div class="done" tabindex="-1" hidden>
+          <h2>Thank you. We have your enquiry.</h2>
+          <p style="margin-top: 1.25rem">We answer everyone who writes, within a week. Until then, you can see our recent work on <a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+      </div>
+      <aside class="info">
+        <h2>Reach us directly</h2>
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">@issentia_events</a></dd></div>
+          <div><dt>Based in</dt><dd>Bengaluru, and available for destination celebrations</dd></div>
+        </dl>
+        <h2>What happens next</h2>
+        <ol>
+          <li>We read your note and reply within a week.</li>
+          <li>We talk through your vision, priorities and expectations.</li>
+          <li>We develop concepts and a direction for your celebration.</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <img src="/assets/img/logo-light-300.webp" width="300" height="109" alt="Issentia Events" loading="lazy">
+        <p class="aside">Where every detail has meaning.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/enquire/">Enquire</a></li>
+        </ul>
+      </nav>
+      <ul>
+        <li><a href="mailto:celebrations@issentiaevents.in">celebrations@issentiaevents.in</a></li>
+        <li><a href="https://www.instagram.com/issentia_events/" target="_blank" rel="noopener">Instagram: @issentia_events</a></li>
+        <li>Bengaluru, and available for destination celebrations</li>
+      </ul>
+    </div>
+    <p class="footer__base">&copy; 2026 Issentia Events</p>
+  </div>
+</footer>
+</body>
+</html>
